@@ -7,6 +7,11 @@ export const ctaContent = {
     label: "Talk to the founders",
     href: "/#contact",
   },
+  downloadOverview: {
+    label: "Download overview",
+    href: "/resources/website-overview.pdf",
+    download: "KYNLET_WEBSITE_OVERVIEW.pdf",
+  },
   headerWatchDemo: {
     label: "Watch demo",
     href: "/#product-demo",
