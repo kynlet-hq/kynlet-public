@@ -29,7 +29,7 @@ export function HeroWalkthroughVideo({
         />
       </div>
       <figcaption className="mt-3 text-center text-body text-text-secondary lg:text-left">
-        {productDemoContent.videoTitle}. {productDemoContent.disclosure}
+        {productDemoContent.videoTitle} {productDemoContent.disclosure}
       </figcaption>
     </figure>
   );
