@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   fingerprintDuplicate,
   getAbuseStore,
+  requireDurableAbuseStoreInProduction,
 } from "@/lib/contact/abuse-store";
 import { checkContactRateLimit } from "@/lib/contact/rate-limit";
 import { normalizeForFingerprint } from "@/lib/contact/sanitize";
@@ -83,6 +84,15 @@ export async function POST(request: Request): Promise<Response> {
     return NextResponse.json(
       { ok: false, error: "Payload too large." },
       { status: 413 },
+    );
+  }
+
+  // Production fail-closed: durable abuse store required (Claude CONTACT-003).
+  const abuseStore = getAbuseStore();
+  if (requireDurableAbuseStoreInProduction() && !abuseStore.durable) {
+    return NextResponse.json(
+      { ok: false, error: "Unable to deliver your message right now." },
+      { status: 503 },
     );
   }
 

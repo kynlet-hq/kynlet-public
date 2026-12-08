@@ -83,6 +83,16 @@ function upstashStore(url: string, token: string): AbuseStore {
   };
 }
 
+/**
+ * Production requires durable Upstash unless explicitly opted into memory
+ * via CONTACT_ALLOW_MEMORY_ABUSE_STORE=true (never for real public traffic).
+ */
+export function requireDurableAbuseStoreInProduction(): boolean {
+  if (process.env.NODE_ENV !== "production") return false;
+  if (process.env.CONTACT_ALLOW_MEMORY_ABUSE_STORE === "true") return false;
+  return true;
+}
+
 export function getAbuseStore(): AbuseStore {
   const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
   const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
