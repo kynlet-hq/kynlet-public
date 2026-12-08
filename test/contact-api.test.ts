@@ -200,6 +200,26 @@ describe("POST /api/contact", () => {
     );
     expect(res.status).toBe(503);
   });
+  it("allows memory store on Vercel preview without Upstash", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://kynlet.com");
+    vi.stubEnv("CONTACT_FORM_DRY_RUN", "true");
+    delete process.env.UPSTASH_REDIS_REST_URL;
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+    const res = await POST(
+      jsonRequest(
+        {
+          ...validValidation,
+          email: "preview@example.com",
+          context: "preview memory path",
+        },
+        { origin: "https://kynlet.com" },
+      ),
+    );
+    expect(res.status).toBe(200);
+  });
+
 
   it("maps provider rejection to 502", async () => {
     process.env.CONTACT_FORM_DRY_RUN = "false";

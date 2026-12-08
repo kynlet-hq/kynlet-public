@@ -84,18 +84,25 @@ function upstashStore(url: string, token: string): AbuseStore {
 }
 
 /**
- * Production / Vercel production always require durable Upstash.
- * CONTACT_ALLOW_MEMORY_ABUSE_STORE is ignored in production (local/synthetic only).
+ * Durable Upstash is mandatory for Vercel production traffic.
+ * CONTACT_ALLOW_MEMORY_ABUSE_STORE is ignored when VERCEL_ENV=production.
+ * Vercel preview/development may use memory. Local NODE_ENV=production
+ * requires durable store unless CONTACT_ALLOW_MEMORY_ABUSE_STORE=true
+ * (synthetic/local only — never for public production).
  */
 export function isProductionTraffic(): boolean {
-  return (
-    process.env.NODE_ENV === "production" ||
-    process.env.VERCEL_ENV === "production"
-  );
+  if (process.env.VERCEL_ENV === "production") return true;
+  if (process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development") {
+    return false;
+  }
+  // Non-Vercel: treat NODE_ENV=production as production unless explicit local opt-in.
+  if (process.env.NODE_ENV === "production") {
+    return process.env.CONTACT_ALLOW_MEMORY_ABUSE_STORE !== "true";
+  }
+  return false;
 }
 
 export function requireDurableAbuseStoreInProduction(): boolean {
-  // Explicit CONTACT_ALLOW_MEMORY_ABUSE_STORE cannot disable this for production.
   return isProductionTraffic();
 }
 
