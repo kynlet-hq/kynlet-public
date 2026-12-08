@@ -37,6 +37,16 @@ export default function PrivacyPage(): ReactElement {
           share your email in a form, we use it only to respond to that request and
           related follow-up you expect from a founder-led conversation.
         </p>
+        <h2 className="text-section-title text-text-primary">Form submissions</h2>
+        <p>
+          Contact and waitlist forms are processed by our email delivery provider
+          (Resend) so founders can reply from{" "}
+          <span className="text-text-primary">hello@kynlet.com</span>. We apply
+          short-lived technical abuse controls (rate limiting and duplicate
+          protection) using a Redis provider (Upstash) with hashed identifiers and
+          without storing message contents. Providers process data under their
+          terms and data processing addenda; contact us if you need details.
+        </p>
         <h2 className="text-section-title text-text-primary">Analytics</h2>
         <p>
           When you have agreed to analytics on this deployment, we may use
