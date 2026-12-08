@@ -1,7 +1,7 @@
 export const ctaContent = {
   watchDemo: {
     label: "Watch the product demo",
-    href: "/#product-demo",
+    href: "/#walkthrough",
   },
   talkToFounders: {
     label: "Talk to the founders",
@@ -14,7 +14,7 @@ export const ctaContent = {
   },
   headerWatchDemo: {
     label: "Watch demo",
-    href: "/#product-demo",
+    href: "/#walkthrough",
   },
   contact: {
     heading: "Tell us about the last decision that caused unexpected rework.",

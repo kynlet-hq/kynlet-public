@@ -16,7 +16,7 @@ export function HeroWalkthroughVideo({
   const rootClass = ["w-full", className].filter(Boolean).join(" ");
 
   return (
-    <figure className={rootClass}>
+    <figure id="walkthrough" className={`scroll-mt-28 ${rootClass}`.trim()}>
       <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface-raised">
         <video
           controls
@@ -29,7 +29,7 @@ export function HeroWalkthroughVideo({
         />
       </div>
       <figcaption className="mt-3 text-center text-body text-text-secondary lg:text-left">
-        {productDemoContent.disclosure}
+        {productDemoContent.videoTitle}. {productDemoContent.disclosure}
       </figcaption>
     </figure>
   );

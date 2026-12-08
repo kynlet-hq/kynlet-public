@@ -5,7 +5,7 @@ import { productDemoContent } from "@/content/kynlet/landing-page/product-demo";
 
 /**
  * Product-demo narrative. Walkthrough video is rendered once in HeroSection
- * directly under the two-column hero at full combined column width (CONTACT-004).
+ * directly under the two-column hero at full combined column width (CONTACT-004/005).
  */
 export function ProductDemoSection(): ReactElement {
   return (
@@ -21,10 +21,7 @@ export function ProductDemoSection(): ReactElement {
         <p className="mt-4 text-body-lg text-text-secondary">
           {productDemoContent.subheading}
         </p>
-        <h3 className="mt-6 text-lg font-medium text-text-primary">
-          {productDemoContent.videoTitle}
-        </h3>
-        <p className="mt-2 text-body text-text-secondary">
+        <p className="mt-4 text-body text-text-secondary">
           {productDemoContent.description}
         </p>
       </Narrative>

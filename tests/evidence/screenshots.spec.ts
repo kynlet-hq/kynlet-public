@@ -38,8 +38,10 @@ test("capture review screenshots", async ({ browser }) => {
   await page.screenshot({ path: join(outDir, "privacy-desktop.png"), fullPage: true });
 
   await page.goto("/");
-  await page.getByRole("heading", { name: "See Kynlet in action." }).scrollIntoViewIfNeeded();
+  await page.locator("#walkthrough").scrollIntoViewIfNeeded();
   await delay(600);
+  await page.locator("#walkthrough").screenshot({ path: join(outDir, "hero-walkthrough.png") });
+  await page.getByRole("heading", { name: "See Kynlet in action." }).scrollIntoViewIfNeeded();
   await page.locator("#product-demo").screenshot({ path: join(outDir, "product-demo.png") });
 
   await context.close();
@@ -50,9 +52,9 @@ test("capture review screenshots", async ({ browser }) => {
   });
   const rmPage = await rmContext.newPage();
   await rmPage.goto("/");
-  await rmPage.getByRole("heading", { name: "See Kynlet in action." }).scrollIntoViewIfNeeded();
+  await rmPage.locator("#walkthrough").scrollIntoViewIfNeeded();
   await delay(400);
-  await rmPage.locator("#product-demo").screenshot({ path: join(outDir, "product-demo-reduced-motion.png") });
+  await rmPage.locator("#walkthrough").screenshot({ path: join(outDir, "hero-walkthrough-reduced-motion.png") });
   await rmContext.close();
 
   const formContext = await browser.newContext({ viewport: desktop });

@@ -31,7 +31,8 @@ describe("homepage copy", () => {
   });
 
   it("points the primary actions at the demo and the contact section", () => {
-    expect(ctaContent.watchDemo.href).toBe("/#product-demo");
+    expect(ctaContent.watchDemo.href).toBe("/#walkthrough");
+    expect(ctaContent.headerWatchDemo.href).toBe("/#walkthrough");
     expect(ctaContent.talkToFounders.href).toBe("/#contact");
     expect(ctaContent.contact.submitLabel).toBe("Request a conversation");
     expect(ctaContent.newsletter.submitLabel).toBe("Get updates");
