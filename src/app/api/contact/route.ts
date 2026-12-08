@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   fingerprintDuplicate,
   getAbuseStore,
+  isContactDryRunBlockedInProduction,
   requireDurableAbuseStoreInProduction,
 } from "@/lib/contact/abuse-store";
 import { checkContactRateLimit } from "@/lib/contact/rate-limit";
@@ -37,6 +38,9 @@ function allowedOrigins(): Set<string> {
   // Exact preview host only outside production custom-domain traffic.
   if (process.env.VERCEL_ENV !== "production" && process.env.VERCEL_URL) {
     origins.add(`https://${process.env.VERCEL_URL.replace(/\/$/, "")}`);
+  }
+  if (process.env.VERCEL_ENV !== "production" && process.env.VERCEL_BRANCH_URL) {
+    origins.add(`https://${process.env.VERCEL_BRANCH_URL.replace(/\/$/, "")}`);
   }
   if (process.env.NODE_ENV !== "production") {
     origins.add("http://localhost:3000");
@@ -87,6 +91,17 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
+  // Never accept dry-run on Vercel production (silent fake success).
+  if (
+    process.env.CONTACT_FORM_DRY_RUN === "true" &&
+    isContactDryRunBlockedInProduction()
+  ) {
+    return NextResponse.json(
+      { ok: false, error: "Unable to deliver your message right now." },
+      { status: 503 },
+    );
+  }
+
   // Production fail-closed: durable abuse store required (Claude CONTACT-003).
   const abuseStore = getAbuseStore();
   if (requireDurableAbuseStoreInProduction() && !abuseStore.durable) {
@@ -117,7 +132,12 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  if (rawText.length > CONTACT_BODY_LIMIT_BYTES) {
+  // Prefer byte length when available; fall back to UTF-16 length bound.
+  const rawBytes = Buffer.byteLength(rawText, "utf8");
+  if (
+    rawBytes > CONTACT_BODY_LIMIT_BYTES ||
+    rawText.length > CONTACT_BODY_LIMIT_BYTES
+  ) {
     return NextResponse.json(
       { ok: false, error: "Payload too large." },
       { status: 413 },
@@ -153,12 +173,14 @@ export async function POST(request: Request): Promise<Response> {
     normalizeForFingerprint(parsed.data.context || ""),
   ])}`;
 
+  let acquiredDuplicateLock = false;
   try {
     const dup = await store.setNxWithTtl(dupKey, DUPLICATE_TTL_SEC);
     if (dup === "exists") {
       // Idempotent success for accidental double-clicks — already accepted recently.
       return NextResponse.json({ ok: true, duplicate: true });
     }
+    acquiredDuplicateLock = true;
   } catch {
     // Continue without durable duplicate protection if store fails outside production durable mode.
     if (process.env.NODE_ENV === "production" && store.durable) {
@@ -171,6 +193,14 @@ export async function POST(request: Request): Promise<Response> {
 
   const sent = await sendContactNotification(parsed.data);
   if (!sent.ok) {
+    // Release duplicate lock so a retry can actually deliver after provider failure.
+    if (acquiredDuplicateLock) {
+      try {
+        await store.del(dupKey);
+      } catch {
+        /* best-effort */
+      }
+    }
     return NextResponse.json(
       { ok: false, error: sent.error },
       { status: sent.status },

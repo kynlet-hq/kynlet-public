@@ -1,16 +1,16 @@
-import { getAbuseStore } from "./abuse-store";
+import { getAbuseStore, hashClientKey } from "./abuse-store";
 
 const WINDOW_SEC = 60;
 const MAX_PER_WINDOW = 5;
 
-/** Rate limit by opaque client key (IP). Prefers durable Upstash when configured. */
+/** Rate limit by hashed client key (IP). Prefers durable Upstash when configured. */
 export async function checkContactRateLimit(key: string): Promise<{
   allowed: boolean;
   retryAfterSec: number;
   durable: boolean;
 }> {
   const store = getAbuseStore();
-  const bucketKey = `contact:rl:${key}`;
+  const bucketKey = `contact:rl:${hashClientKey(key)}`;
   try {
     const result = await store.incrWithTtl(bucketKey, WINDOW_SEC);
     if (result.count > MAX_PER_WINDOW) {

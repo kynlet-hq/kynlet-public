@@ -39,19 +39,24 @@ export default function PrivacyPage(): ReactElement {
         </p>
         <h2 className="text-section-title text-text-primary">Form submissions</h2>
         <p>
-          Contact and waitlist forms are processed by our email delivery provider
-          (Resend) so founders can reply from{" "}
-          <span className="text-text-primary">hello@kynlet.com</span>. We apply
-          short-lived technical abuse controls (rate limiting and duplicate
-          protection) using a Redis provider (Upstash) with hashed identifiers and
-          without storing message contents. Providers process data under their
-          terms and data processing addenda; contact us if you need details.
+          Contact and waitlist forms are delivered through our transactional email
+          provider (Resend) to{" "}
+          <span className="text-text-primary">hello@kynlet.com</span> so founders
+          can reply from that mailbox. We apply short-lived technical abuse
+          controls (rate limiting and duplicate protection) using a Redis provider
+          (Upstash). Those controls store hashed identifiers only and do not store
+          message bodies. Providers process data under their terms and data
+          processing addenda, which may include international processing; contact
+          us if you need details.
         </p>
         <h2 className="text-section-title text-text-primary">Analytics</h2>
         <p>
-          When you have agreed to analytics on this deployment, we may use
-          privacy-conscious tools to understand which pages are useful. You can
-          decline tracking in your browser where those controls exist.
+          Analytics are off unless explicitly enabled for a deployment. When
+          enabled, this site may use privacy-conscious tools such as PostHog,
+          Plausible, and/or Vercel Analytics to understand which pages are useful.
+          PostHog may process events in the United States depending on
+          configuration. Prefer declining browser tracking where those controls
+          exist; ask us if you need a deployment-specific description.
         </p>
         <h2 className="text-section-title text-text-primary">Contact</h2>
         <p>

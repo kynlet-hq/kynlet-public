@@ -16,7 +16,8 @@ const LIMITS = {
   company_url: 200,
 } as const;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Reject whitespace and header/list separators that Resend/SMTP treat specially.
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
 function trimStr(value: unknown, max: number): string {
   if (typeof value !== "string") return "";

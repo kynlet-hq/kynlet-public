@@ -238,6 +238,87 @@ describe("POST /api/contact", () => {
     expect(res.status).toBe(502);
   });
 
+  it("releases duplicate lock after provider rejection so retry can deliver", async () => {
+    process.env.CONTACT_FORM_DRY_RUN = "false";
+    process.env.RESEND_API_KEY = "re_test_key";
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("nope", { status: 401 }))
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const payload = {
+      ...validValidation,
+      email: "retry-after-fail@example.com",
+      context: "duplicate release after fail",
+    };
+    const first = await POST(jsonRequest(payload));
+    expect(first.status).toBe(502);
+    const second = await POST(jsonRequest(payload));
+    expect(second.status).toBe(200);
+    await expect(second.json()).resolves.toEqual({ ok: true });
+  });
+
+  it("blocks CONTACT_FORM_DRY_RUN on Vercel production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://kynlet.com");
+    vi.stubEnv("CONTACT_FORM_DRY_RUN", "true");
+    process.env.UPSTASH_REDIS_REST_URL = "https://example-upstash.test";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+    // Upstash pipeline responses for rate-limit + duplicate lock.
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(JSON.stringify([{ result: 1 }, { result: 1 }]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      ),
+    );
+    const res = await POST(
+      jsonRequest(
+        {
+          ...validValidation,
+          email: "dryrun-prod@example.com",
+          context: "dry run blocked in vercel production",
+        },
+        { origin: "https://kynlet.com" },
+      ),
+    );
+    expect(res.status).toBe(503);
+  });
+
+  it("fails closed when Upstash returns command errors", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://kynlet.com");
+    vi.stubEnv("CONTACT_FORM_DRY_RUN", "false");
+    process.env.RESEND_API_KEY = "re_test_key";
+    process.env.UPSTASH_REDIS_REST_URL = "https://example-upstash.test";
+    process.env.UPSTASH_REDIS_REST_TOKEN = "test-token";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        new Response(JSON.stringify([{ error: "WRONGTYPE" }]), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      ),
+    );
+    const res = await POST(
+      jsonRequest(
+        {
+          ...validValidation,
+          email: "upstash-error@example.com",
+          context: "upstash pipeline error case",
+        },
+        { origin: "https://kynlet.com" },
+      ),
+    );
+    // Rate-limit catch fails closed → 429, or durable path 503. Either is closed.
+    expect([429, 503]).toContain(res.status);
+  });
+
   it("maps provider timeout to 504", async () => {
     process.env.CONTACT_FORM_DRY_RUN = "false";
     process.env.RESEND_API_KEY = "re_test_key";

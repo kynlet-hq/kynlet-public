@@ -55,6 +55,18 @@ export type SendContactResult =
 export async function sendContactNotification(
   data: ContactPayload,
 ): Promise<SendContactResult> {
+  // Vercel production must never silently accept without sending.
+  if (
+    process.env.CONTACT_FORM_DRY_RUN === "true" &&
+    process.env.VERCEL_ENV === "production"
+  ) {
+    return {
+      ok: false,
+      error: "Contact delivery is not configured.",
+      status: 503,
+    };
+  }
+
   if (process.env.CONTACT_FORM_DRY_RUN === "true") {
     return { ok: true, dryRun: true };
   }

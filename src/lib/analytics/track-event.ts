@@ -20,7 +20,10 @@ export async function initPosthog(): Promise<void> {
   posthogClient.init(key, {
     api_host: host,
     capture_pageview: false,
-    persistence: "localStorage+cookie",
+    // Privacy defaults until an explicit consent gate ships.
+    autocapture: false,
+    disable_session_recording: true,
+    persistence: "memory",
   });
 }
 
