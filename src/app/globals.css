@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Kynlet brand system v1.0: Steel Observatory tokens.
+*/
+
+:root {
+  --color-background: #0c0d0f;
+  --color-surface: #111318;
+  --color-surface-raised: #161a21;
+  --color-border: #1e2531;
+  --color-border-hover: #2a3441;
+  --color-text-primary: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-text-tertiary: #6e7681;
+  --color-propagation-source: #58a6ff;
+  --color-updated: #3fb950;
+  --color-stale: #d29922;
+  --color-accent-primary: #58a6ff;
+  --color-semantic-error: #f85149;
+  --color-semantic-info: #79c0ff;
+  --color-state-focus: #388bfd;
+  --color-state-disabled: rgba(230, 237, 243, 0.38);
+  --grid-opacity: 0.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-background font-sans text-base leading-normal text-text-primary antialiased;
+  background-image: linear-gradient(
+      rgba(230, 237, 243, var(--grid-opacity)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(230, 237, 243, var(--grid-opacity)) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(88, 166, 255, 0.25);
+  color: var(--color-text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-state-focus);
+  outline-offset: 2px;
+}
+
+a {
+  @apply text-accent underline-offset-4 transition-colors duration-200 ease-in-out;
+}
+a:hover {
+  color: var(--color-accent-primary);
+}
+
+.text-body {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.text-section-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.text-subheadline {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .text-subheadline {
+    font-size: 2.25rem;
+  }
+}
+
+.text-headline {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .text-headline {
+    font-size: 3rem;
+  }
+}
+
+.label-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero propagation: infrastructural motion (stroke + soft node emphasis only). */
+.hero-propagation-panel .hero-prop-path-flow {
+  stroke-dasharray: 5 10;
+  stroke-dashoffset: 0;
+}
+
+.hero-propagation-panel .hero-prop-path-stale {
+  stroke-dasharray: 4 4;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-ambient-soft {
+    0%,
+    100% {
+      opacity: 0.72;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-prop-stroke-march {
+    to {
+      stroke-dashoffset: -48;
+    }
+  }
+
+  @keyframes hero-prop-stale-march {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+
+  .hero-propagation-panel .hero-prop-path-flow {
+    animation: hero-prop-stroke-march 5.5s linear infinite;
+  }
+
+  .hero-propagation-panel .hero-prop-path-flow--b {
+    animation-delay: 0.35s;
+  }
+
+  .hero-propagation-panel .hero-prop-path-flow--c {
+    animation-delay: 0.7s;
+  }
+
+  .hero-propagation-panel .hero-prop-path-stale {
+    animation: hero-prop-stale-march 6.5s linear infinite;
+  }
+
+  .hero-propagation-panel .hero-prop-node-pulse {
+    animation: hero-ambient-soft 4.2s ease-in-out infinite;
+  }
+}

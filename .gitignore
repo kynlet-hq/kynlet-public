@@ -1,2 +1,10 @@
 # Internal review artefacts must not be committed to the public repository
 docs/reviews/
+
+# Next.js
+.next/
+out/
+node_modules/
+.env
+.env*.local
+*.tsbuildinfo

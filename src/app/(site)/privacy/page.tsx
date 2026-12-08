@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import type { ReactElement } from "react";
+import { siteConfig, getSiteUrl, getPrivacyContactEmail } from "@/lib/seo/site-config";
+import { Container } from "@/components/layout/container";
+
+const canonical = `${getSiteUrl()}/privacy`;
+
+export const metadata: Metadata = {
+  title: `Privacy - ${siteConfig.name}`,
+  description:
+    "How Kynlet handles information on this site and how to reach us with privacy questions.",
+  alternates: { canonical },
+  openGraph: {
+    title: `Privacy - ${siteConfig.name}`,
+    description:
+      "How Kynlet handles information on this site and how to reach us with privacy questions.",
+    url: canonical,
+  },
+  twitter: {
+    title: `Privacy - ${siteConfig.name}`,
+    description:
+      "How Kynlet handles information on this site and how to reach us with privacy questions.",
+  },
+};
+
+export default function PrivacyPage(): ReactElement {
+  const privacyEmail = getPrivacyContactEmail();
+
+  return (
+    <Container className="py-16">
+      <div className="mx-auto max-w-3xl space-y-6 text-body text-text-secondary">
+        <h1 className="text-subheadline text-text-primary max-md:text-2xl">
+          Privacy
+        </h1>
+        <p>
+          Kynlet does not operate a sign-in or account system on this site. If you
+          share your email in a form, we use it only to respond to that request and
+          related follow-up you expect from a founder-led conversation.
+        </p>
+        <h2 className="text-section-title text-text-primary">Analytics</h2>
+        <p>
+          When you have agreed to analytics on this deployment, we may use
+          privacy-conscious tools to understand which pages are useful. You can
+          decline tracking in your browser where those controls exist.
+        </p>
+        <h2 className="text-section-title text-text-primary">Contact</h2>
+        <p>
+          Privacy questions:{" "}
+          <a
+            className="text-accent underline-offset-4 hover:text-text-primary"
+            href={`mailto:${privacyEmail}?subject=${encodeURIComponent("Kynlet privacy question")}`}
+            aria-label={`Contact us by email at ${privacyEmail} for privacy questions`}
+          >
+            {privacyEmail}
+          </a>
+          .
+        </p>
+      </div>
+    </Container>
+  );
+}
