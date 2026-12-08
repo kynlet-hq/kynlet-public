@@ -318,3 +318,16 @@ Private product implementation lives in [`kynlet-hq/kynlet-platform`](https://gi
 <p align="center">
   <sub>Kynlet · Pre-seed · Validation stage · kynlet-hq</sub>
 </p>
+
+---
+
+## Website application
+
+This repository is the **canonical home** for the Kynlet public website application (`kynlet.com`) and public narrative collateral.
+
+- App root: Next.js 15 marketing site (`src/`, `public/`, `package.json`)
+- Narrative docs: `docs/`, `assets/`
+- Contact delivery: `POST /api/contact` (Resend) — see `.env.example`
+- Provenance: `PROVENANCE.md` (ported from `gpapai-labs/aegis-frontend` `apps/kynlet-product`, legacy PR #103)
+
+Production cutover from the legacy Vercel/`aegis-frontend` deployment requires founder authority.

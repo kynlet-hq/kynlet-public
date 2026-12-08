@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:#0A0A0C;}#dc-root,#dc-root>.sc-host{height:100%;width:100%;display:block;}*{box-sizing:border-box;}</style>
+</helmet>
+
+<div ref="{{ rootRef }}" data-screen-label="0:00 / homepage" style="position:relative;width:100%;height:100%;background:#0A0A0C;overflow:hidden;display:flex;flex-direction:column;--accent:#E6A23C;">
+  <div ref="{{ stageAreaRef }}" style="position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <div ref="{{ wrapRef }}" style="position:relative;width:1200px;height:680px;transform-origin:center center;flex-shrink:0;">
+    <div ref="{{ stageRef }}" style="position:absolute;inset:0;">
+      <div style="position:absolute;left:34px;top:30px;z-index:6;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;font-weight:700;color:#3C3C44;">KYNLET</div>
+
+      <!-- S1 — PRODUCT REVEAL -->
+      <div ref="{{ s1Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s1headRef }}" style="position:absolute;left:0;top:96px;width:1200px;text-align:center;opacity:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:24px;letter-spacing:8px;font-weight:700;color:var(--accent);">KYNLET</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:30px;font-weight:600;color:#ECECEF;margin-top:20px;">See what breaks when a decision changes.</div>
+        </div>
+        <div ref="{{ s1uiRef }}" style="position:absolute;left:320px;top:248px;width:560px;background:#0E0E13;border:1px solid #1E1E26;border-radius:12px;padding:20px 24px;opacity:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#6B6B76;"><span>Decision</span><span style="color:var(--accent);">kynlet</span></div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:16px;"><span style="color:#9A9AA4;white-space:nowrap;">per-seat</span><span style="color:#5A5A64;">&#8594;</span><span style="color:var(--accent);white-space:nowrap;">usage-based</span><span ref="{{ s1updRef }}" style="opacity:0;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(230,162,60,.4);border-radius:5px;padding:3px 7px;">updated</span></div>
+          <div ref="{{ s1detRef }}" style="opacity:0;margin-top:16px;padding-top:14px;border-top:1px solid #1A1A20;display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#C2C2C8;"><span style="display:inline-flex;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:#44444E;"></span><span style="width:7px;height:7px;border-radius:50%;background:#44444E;"></span><span style="width:7px;height:7px;border-radius:50%;background:#44444E;"></span><span style="width:7px;height:7px;border-radius:50%;background:#44444E;"></span></span>4 affected artefacts detected</div>
+        </div>
+        <div ref="{{ s1reconRef }}" style="position:absolute;left:0;top:560px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:17px;color:#6B6B76;opacity:0;">Kynlet reconstructs what became wrong.</div>
+      </div>
+
+      <!-- S2 — DECISION CHANGES -->
+      <div ref="{{ s2Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s2labelRef }}" style="position:absolute;left:0;top:96px;width:1200px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B6B76;opacity:0;">A decision changes</div>
+        <div ref="{{ s2cardRef }}" style="position:absolute;left:340px;top:262px;width:520px;background:#0E0E13;border:1px solid #1E1E26;border-radius:12px;padding:24px 28px;opacity:0;">
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:22px;font-weight:600;color:#E6E6EA;">Billing model</div>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:18px;">
+            <span style="position:relative;color:#9A9AA4;white-space:nowrap;">per-seat<span ref="{{ s2strikeRef }}" style="position:absolute;left:0;top:52%;width:100%;height:1.5px;background:#A6A6AE;transform:scaleX(0);transform-origin:left;"></span></span>
+            <span ref="{{ s2newRef }}" style="color:var(--accent);opacity:0;white-space:nowrap;">&#8594; usage-based</span>
+          </div>
+          <div ref="{{ s2metaRef }}" style="opacity:0;display:flex;gap:8px;margin-top:18px;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.5px;color:#6B6B76;border:1px solid #26262E;border-radius:5px;padding:4px 9px;">logged</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.5px;color:#6B6B76;border:1px solid #26262E;border-radius:5px;padding:4px 9px;">Slack</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.5px;color:#6B6B76;border:1px solid #26262E;border-radius:5px;padding:4px 9px;">stand-up</span>
+          </div>
+        </div>
+        <div ref="{{ s2capRef }}" style="position:absolute;left:0;top:600px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:18px;color:#B6B6BE;opacity:0;">Communicated once. The team moves on.</div>
+      </div>
+
+      <!-- S3 — FALSE CONFIDENCE -->
+      <div ref="{{ s3Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s3titleRef }}" style="position:absolute;left:0;top:82px;width:1200px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6B6B76;opacity:0;">What the team believes</div>
+        <div ref="{{ s3rowsRef }}" style="position:absolute;left:320px;top:140px;width:560px;opacity:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;margin-bottom:9px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Spec</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;margin-bottom:9px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Ticket</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;margin-bottom:9px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Feature flag</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Release checklist</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span></div>
+        </div>
+        <div ref="{{ s3msg1Ref }}" style="position:absolute;left:0;top:444px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:24px;font-weight:600;color:#ECECEF;opacity:0;">Nothing flags a problem.</div>
+        <div ref="{{ s3msg2Ref }}" style="position:absolute;left:0;top:492px;width:1200px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:1px;color:#6B6B76;opacity:0;">No alerts &#160;&#183;&#160; No incidents &#160;&#183;&#160; No signals</div>
+        <div ref="{{ s3msg3Ref }}" style="position:absolute;left:0;top:534px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:18px;color:#C2C2C8;opacity:0;">Everyone believes they&#8217;re aligned.</div>
+      </div>
+
+      <!-- S4 — TWO DAYS LATER -->
+      <div ref="{{ s4Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s4labelRef }}" style="position:absolute;left:0;top:90px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:22px;font-weight:600;color:#C2C2C8;opacity:0;">Two days later</div>
+        <div ref="{{ s4rowsRef }}" style="position:absolute;left:320px;top:188px;width:560px;opacity:0;">
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;margin-bottom:11px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Spec <span style="color:#6B6B76;font-size:11px;">&#183; references per-seat</span></span><span style="position:relative;width:78px;height:20px;"><span ref="{{ s4al0Ref }}" style="position:absolute;right:0;top:-2px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span><span ref="{{ s4st0Ref }}" style="position:absolute;right:0;top:-2px;opacity:0;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#C2C2C8;background:#17171C;border:1px solid #30303A;border-radius:5px;padding:3px 8px;">stale</span></span></div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;margin-bottom:11px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Ticket <span style="color:#6B6B76;font-size:11px;">&#183; references per-seat</span></span><span style="position:relative;width:78px;height:20px;"><span ref="{{ s4al1Ref }}" style="position:absolute;right:0;top:-2px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span><span ref="{{ s4st1Ref }}" style="position:absolute;right:0;top:-2px;opacity:0;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#C2C2C8;background:#17171C;border:1px solid #30303A;border-radius:5px;padding:3px 8px;">stale</span></span></div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;margin-bottom:11px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Feature flag <span style="color:#6B6B76;font-size:11px;">&#183; references per-seat</span></span><span style="position:relative;width:78px;height:20px;"><span ref="{{ s4al2Ref }}" style="position:absolute;right:0;top:-2px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span><span ref="{{ s4st2Ref }}" style="position:absolute;right:0;top:-2px;opacity:0;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#C2C2C8;background:#17171C;border:1px solid #30303A;border-radius:5px;padding:3px 8px;">stale</span></span></div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;background:#0E0E13;border:1px solid #1E1E26;border-radius:9px;padding:13px 18px;"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#D8D8DE;">Release checklist <span style="color:#6B6B76;font-size:11px;">&#183; references per-seat</span></span><span style="position:relative;width:78px;height:20px;"><span ref="{{ s4al3Ref }}" style="position:absolute;right:0;top:-2px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6FA88B;border:1px solid rgba(111,168,139,.35);border-radius:5px;padding:3px 8px;">aligned</span><span ref="{{ s4st3Ref }}" style="position:absolute;right:0;top:-2px;opacity:0;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#C2C2C8;background:#17171C;border:1px solid #30303A;border-radius:5px;padding:3px 8px;">stale</span></span></div>
+        </div>
+        <div ref="{{ s4capRef }}" style="position:absolute;left:0;top:600px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:18px;color:#B6B6BE;opacity:0;">The decision moved on. The artefacts didn&#8217;t.</div>
+      </div>
+
+      <!-- S5 — FIVE DAYS LATER -->
+      <div ref="{{ s5Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s5labelRef }}" style="position:absolute;left:0;top:90px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:22px;font-weight:600;color:#C2C2C8;opacity:0;">Five days later</div>
+        <div ref="{{ s5cardRef }}" style="position:absolute;left:360px;top:212px;width:480px;background:#0C0C10;border:1px solid #1E1E26;border-radius:12px;overflow:hidden;opacity:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid #1A1A20;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;color:#8A8A92;"><span>Feature shipped</span><span style="color:#5E5E68;">usage-metering</span></div>
+          <div style="padding:18px;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#D8D8DE;line-height:1.7;">billing = seats &#215; rate</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9A9AA4;line-height:1.7;">// built for per-seat</div>
+          </div>
+        </div>
+        <div ref="{{ s5noteRef }}" style="position:absolute;left:360px;top:382px;width:480px;background:#14110C;border:1px solid rgba(230,162,60,.45);border-radius:10px;padding:13px 18px;opacity:0;font-family:'Schibsted Grotesk',sans-serif;font-size:15px;color:#D8D8DE;">Usage-based was never implemented. <span style="color:var(--accent);">Five days of invisible misalignment.</span></div>
+        <div ref="{{ s5capRef }}" style="position:absolute;left:0;top:600px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:18px;color:#B6B6BE;opacity:0;">Wrong feature shipped. No alert. No signal.</div>
+      </div>
+
+      <!-- S6 — HUMAN DISCOVERY -->
+      <div ref="{{ s6Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s6quoteRef }}" style="position:absolute;left:190px;top:250px;width:820px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:31px;font-weight:500;line-height:1.4;color:#ECECEF;opacity:0;text-wrap:balance;">&#8220;Wait. We changed pricing five days ago. Why does this ticket still reference seats?&#8221;</div>
+        <div ref="{{ s6attrRef }}" style="position:absolute;left:0;top:412px;width:1200px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:1px;color:#6B6B76;opacity:0;">Caught by a teammate, in review</div>
+      </div>
+
+      <!-- S7 — KYNLET RECONSTRUCTION -->
+      <div ref="{{ s7Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s7headRef }}" style="position:absolute;left:0;top:78px;width:1200px;text-align:center;opacity:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);">Kynlet</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:24px;font-weight:600;color:#ECECEF;margin-top:10px;">Kynlet reconstructs what became wrong.</div>
+        </div>
+        <div style="position:absolute;left:380px;top:178px;width:440px;">
+          <div ref="{{ s7step0Ref }}" style="opacity:0;background:#0E0E13;border:1px solid #1E1E26;border-radius:10px;padding:14px 18px;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-size:16px;font-weight:600;color:#E6E6EA;">Decision changed</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6B76;margin-top:4px;">pricing: per-seat &#8594; usage-based &#183; 5 days ago</div></div>
+          <div ref="{{ s7a0Ref }}" style="opacity:0;text-align:center;color:#44444E;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.4;">&#8595;</div>
+          <div ref="{{ s7step1Ref }}" style="opacity:0;background:#0E0E13;border:1px solid #1E1E26;border-radius:10px;padding:14px 18px;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-size:16px;font-weight:600;color:#E6E6EA;">Assumptions drifted</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6B76;margin-top:4px;">the team kept building on per-seat</div></div>
+          <div ref="{{ s7a1Ref }}" style="opacity:0;text-align:center;color:#44444E;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.4;">&#8595;</div>
+          <div ref="{{ s7step2Ref }}" style="opacity:0;background:#0E0E13;border:1px solid #1E1E26;border-radius:10px;padding:14px 18px;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-size:16px;font-weight:600;color:#E6E6EA;">Artefacts became stale</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6B6B76;margin-top:4px;">Spec &#183; Ticket &#183; Feature flag &#183; Checklist</div></div>
+          <div ref="{{ s7a2Ref }}" style="opacity:0;text-align:center;color:#44444E;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.4;">&#8595;</div>
+          <div ref="{{ s7step3Ref }}" style="opacity:0;background:#14110C;border:1px solid rgba(230,162,60,.5);border-radius:10px;padding:14px 18px;"><div style="font-family:'Schibsted Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--accent);">Hidden rework appeared</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#b78c5a;margin-top:4px;">5 days of work on the wrong model</div></div>
+          <div ref="{{ s7footRef }}" style="opacity:0;margin-top:18px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.55;color:#6B6B76;">Linked across specs, tickets, flags and PRs.<br>The connection no single tool keeps.</div>
+        </div>
+      </div>
+
+      <!-- S8 — WITHOUT / WITH -->
+      <div ref="{{ s8Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s8headRef }}" style="position:absolute;left:0;top:104px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:26px;font-weight:600;color:#ECECEF;opacity:0;">Kynlet shows what became wrong. Before rework spreads.</div>
+        <div ref="{{ s8woRef }}" style="position:absolute;left:228px;top:262px;width:340px;background:#0C0C10;border:1px solid #1E1E26;border-radius:12px;padding:26px 28px;opacity:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#6B6B76;">Without Kynlet</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:19px;color:#D8D8DE;margin-top:18px;line-height:2;">Decision changed.<br>Work continued.<br><span style="color:#8A8A92;">Rework discovered later.</span></div>
+        </div>
+        <div ref="{{ s8wiRef }}" style="position:absolute;left:632px;top:262px;width:340px;background:#14110C;border:1px solid rgba(230,162,60,.4);border-radius:12px;padding:26px 28px;opacity:0;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);">With Kynlet</div>
+          <div style="font-family:'Schibsted Grotesk',sans-serif;font-size:19px;color:#E6E6EA;margin-top:18px;line-height:2;">Decision changed.<br>Affected artefacts identified.<br><span style="color:var(--accent);">Rework avoided.</span></div>
+        </div>
+      </div>
+
+      <!-- S9 — RECOGNITION CTA -->
+      <div ref="{{ s9Ref }}" style="position:absolute;inset:0;opacity:0;">
+        <div ref="{{ s9qRef }}" style="position:absolute;left:0;top:268px;width:1200px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:34px;font-weight:600;color:#ECECEF;opacity:0;">Have you seen this happen?</div>
+        <div ref="{{ s9ctaRef }}" style="position:absolute;left:0;top:352px;width:1200px;text-align:center;opacity:0;">
+          <span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:1px;color:var(--accent);border:1px solid rgba(230,162,60,.5);border-radius:8px;padding:14px 26px;">Request early access &#8594;</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;color:#5E5E68;margin-top:22px;">kynlet.com</div>
+        </div>
+      </div>
+
+      <!-- S10 — BRAND CLOSE -->
+      <div ref="{{ s10Ref }}" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;">
+        <div ref="{{ s10markRef }}" style="font-family:'JetBrains Mono',monospace;font-size:32px;letter-spacing:10px;font-weight:700;color:var(--accent);opacity:0;">KYNLET</div>
+        <div ref="{{ s10wedgeRef }}" style="margin-top:22px;font-family:'Schibsted Grotesk',sans-serif;font-size:19px;color:#C2C2C8;opacity:0;">See what breaks when a decision changes.</div>
+        <div ref="{{ s10urlRef }}" style="margin-top:30px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;color:#6B6B76;opacity:0;">kynlet.com</div>
+        <div ref="{{ s10scarRef }}" style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;color:#44444E;opacity:0;">Early access open &#183; Limited spots for founding teams</div>
+      </div>
+
+    </div>
+  </div>
+  <div ref="{{ capBarRef }}" style="position:absolute;left:0;right:0;bottom:8px;z-index:19;display:flex;justify-content:center;pointer-events:none;opacity:0;padding:0 24px;">
+    <div ref="{{ capTextRef }}" style="max-width:800px;text-align:center;font-family:'Schibsted Grotesk',sans-serif;font-size:15px;line-height:1.45;color:#ECECEF;background:rgba(8,8,11,.82);border:1px solid #1E1E26;border-radius:9px;padding:8px 16px;"></div>
+  </div>
+  </div>
+
+  <audio ref="{{ aud0Ref }}" src="audio/kynlet_s01.wav" preload="auto"></audio>
+  <audio ref="{{ aud1Ref }}" src="audio/kynlet_s02.wav" preload="auto"></audio>
+  <audio ref="{{ aud2Ref }}" src="audio/kynlet_s03.wav" preload="auto"></audio>
+  <audio ref="{{ aud3Ref }}" src="audio/kynlet_s04.wav" preload="auto"></audio>
+  <audio ref="{{ aud4Ref }}" src="audio/kynlet_s05.wav" preload="auto"></audio>
+  <audio ref="{{ aud5Ref }}" src="audio/kynlet_s06.wav" preload="auto"></audio>
+  <audio ref="{{ aud6Ref }}" src="audio/kynlet_s07.wav" preload="auto"></audio>
+  <audio ref="{{ aud7Ref }}" src="audio/kynlet_s08.wav" preload="auto"></audio>
+  <audio ref="{{ aud8Ref }}" src="audio/kynlet_s09.wav" preload="auto"></audio>
+  <div ref="{{ ctrlBarRef }}" style="flex-shrink:0;height:48px;z-index:20;display:flex;align-items:center;gap:10px;padding:0 16px;background:#0A0A0C;border-top:1px solid #1E1E26;">
+    <div onClick="{{ onToggle }}" role="button" aria-label="Play or pause walkthrough" tabindex="0" style="cursor:pointer;width:24px;height:24px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#C2C2C8;user-select:none;">{{ playGlyph }}</div>
+    <div onClick="{{ onSeek }}" ref="{{ ctrlTrackRef }}" role="slider" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="100" tabindex="0" style="flex:1;min-width:48px;height:4px;background:#26262E;border-radius:2px;position:relative;cursor:pointer;"><div ref="{{ ctrlFillRef }}" style="position:absolute;left:0;top:0;height:100%;width:0%;background:var(--accent);border-radius:2px;"></div></div>
+    <div onClick="{{ onMute }}" role="button" aria-label="{{ muteAriaLabel }}" tabindex="0" style="cursor:pointer;flex-shrink:0;user-select:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;color:#C2C2C8;border:1px solid #2A2A32;border-radius:6px;padding:5px 8px;white-space:nowrap;">{{ muteLabel }}</div>
+    <div onClick="{{ onVo }}" role="button" aria-label="Toggle voiceover" tabindex="0" style="cursor:pointer;flex-shrink:0;user-select:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;color:#C2C2C8;border:1px solid #2A2A32;border-radius:6px;padding:5px 8px;white-space:nowrap;">{{ voLabel }}</div>
+    <div onClick="{{ onCc }}" role="button" aria-label="Toggle captions" tabindex="0" style="cursor:pointer;flex-shrink:0;user-select:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;color:#C2C2C8;border:1px solid #2A2A32;border-radius:6px;padding:5px 8px;white-space:nowrap;">{{ ccLabel }}</div>
+    <div onClick="{{ onFull }}" role="button" aria-label="Enter fullscreen" tabindex="0" title="Fullscreen" style="cursor:pointer;flex-shrink:0;user-select:none;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1;color:#C2C2C8;border:1px solid #2A2A32;border-radius:6px;padding:4px 8px;white-space:nowrap;">&#9974;</div>
+    <div ref="{{ ctrlTimeRef }}" style="flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A8A92;min-width:80px;text-align:right;">0:00 / 1:01</div>
+  </div>
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#0A0A0C">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0A0A0C"></rect>
+    <text x="600" y="380" text-anchor="middle" font-family="monospace" font-size="92" font-weight="700" letter-spacing="22" fill="#E6A23C">KYNLET</text>
+    <text x="600" y="450" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#9A9AA4">See what breaks when a decision changes.</text>
+  </svg>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#E6A23C&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;speed&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:1,&quot;min&quot;:0.6,&quot;max&quot;:1.6,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = { playing: false, vo: true, cc: false, muted: false };
+  NARR = [
+    {t:0.4,  dur:4.34, a:0, s:"When a decision changes, Kynlet finds the work still running on the old one."},
+    {t:5.6,  dur:5.17, a:1, s:"It was written down. It was shared. The problem isn't that nobody said it."},
+    {t:11.6, dur:6.45, a:2, s:"Nothing broke, so nothing alerts. The work keeps moving on an assumption that already expired."},
+    {t:18.9, dur:5.12, a:3, s:"Nobody chose this. The change never reached the work, and the gap grows."},
+    {t:24.8, dur:5.98, a:4, s:"The cost shows up days later, already shipped. That's the rework nobody planned for."},
+    {t:33.8, dur:4.00, a:5, s:"Every team has had this moment. Usually too late."},
+    {t:38.6, dur:7.11, a:6, s:"This is what Kynlet does. It traces the rework back to the decision that caused it, and everything in between."},
+    {t:46.5, dur:5.88, a:7, s:"Same decision, both times. The difference is seeing what it broke in time."},
+    {t:53.2, dur:3.87, a:8, s:"If that felt familiar, we'd like to talk."}
+  ];
+  R = (() => {
+    const keys = ['root','stageArea','wrap','stage','ctrlBar','ctrlTrack','ctrlFill','ctrlTime','capBar','capText',
+      's1','s1head','s1ui','s1upd','s1det','s1recon',
+      's2','s2label','s2card','s2strike','s2new','s2meta','s2cap',
+      's3','s3title','s3rows','s3msg1','s3msg2','s3msg3',
+      's4','s4label','s4rows','s4al0','s4al1','s4al2','s4al3','s4st0','s4st1','s4st2','s4st3','s4cap',
+      's5','s5label','s5card','s5note','s5cap',
+      's6','s6quote','s6attr',
+      's7','s7head','s7step0','s7step1','s7step2','s7step3','s7a0','s7a1','s7a2','s7foot',
+      's8','s8head','s8wo','s8wi',
+      's9','s9q','s9cta',
+      's10','s10mark','s10wedge','s10url','s10scar',
+      'aud0','aud1','aud2','aud3','aud4','aud5','aud6','aud7','aud8'];
+    const o = {}; keys.forEach(k => o[k] = React.createRef()); return o;
+  })();
+  DUR = 61.5;
+  starts = [0, 5.2, 11.2, 18.5, 24.4, 31.2, 38.2, 46.1, 52.8, 57.5];
+
+  seg(t,a,b){ if(b<=a) return t>=b?1:0; return Math.max(0,Math.min(1,(t-a)/(b-a))); }
+  ease(x){ return x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+  set(k,prop,v){ const e=this.R[k]&&this.R[k].current; if(e) e.style[prop]=v; }
+  fade(k,v){ this.set(k,'opacity',(+v).toFixed(3)); }
+  rise(k,v,px){ this.fade(k,v); this.set(k,'transform','translateY('+((px||8)*(1-v)).toFixed(2)+'px)'); }
+  fmt(t){ t=Math.max(0,Math.floor(t)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+  idxAt(t){ let i=-1; for(let k=0;k<this.NARR.length;k++){ if(this.NARR[k].t<=t) i=k; else break; } return i; }
+  estDur(s){ return Math.max(2.6, s.split(/\s+/).length/2.5); }
+  tri(x){ x=Math.max(0,Math.min(1,x)); return x<0.5?x*2:(1-x)*2; }
+  mixc(t){ t=Math.max(0,Math.min(1,t)); const a=[68,68,78],b=[188,188,198]; return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'; }
+  aEl(i){ return this.R['aud'+i] && this.R['aud'+i].current; }
+  stopAudioAll(){ for(let i=0;i<9;i++){ const a=this.aEl(i); if(a){ try{ a.pause(); }catch(e){} } } try{ document.querySelectorAll('audio').forEach(a=>{ try{ a.pause(); }catch(e){} }); }catch(e){} this._cur=-1; }
+  stopAudio(){ this.stopAudioAll(); }
+  playClip(i, off){
+    if(!this.state.vo || this.state.muted) return;
+    const a=this.aEl(i);
+    if(!a) return;
+    this.stopAudioAll();
+    try{ a.playbackRate=this.props.speed||1; a.currentTime=off||0; }catch(e){}
+    const pr=a.play();
+    if(pr&&pr.then){
+      pr.then(()=>{ this._cur=i; this._needsAudioUnlock=false; }).catch(()=>{ this._cur=-1; this._needsAudioUnlock=true; });
+    } else {
+      this._cur=i;
+    }
+  }
+  unlockAudio(){
+    if(this._audioUnlocked) return;
+    this._audioUnlocked=true;
+    this._cur=-1;
+    this.resumeIfInClip();
+  }
+  syncNarration(){
+    if(!this.state.playing || !this.state.vo || this.state.muted) return;
+    const idx=this.idxAt(this.clock);
+    if(idx<0) return;
+    const n=this.NARR[idx];
+    if(this.clock<n.t || this.clock>=n.t+n.dur) return;
+    const a=this.aEl(idx);
+    if(this._cur===idx && a && !a.paused) return;
+    if(this._needsAudioUnlock && !this._audioUnlocked){
+      const now=performance.now();
+      if(!this._lastPlayAttempt || now-this._lastPlayAttempt>800){
+        this._lastPlayAttempt=now;
+        this.playClip(idx, this.clock-n.t);
+      }
+      return;
+    }
+    if(this._cur!==idx || (a && a.paused)) this.playClip(idx, this.clock-n.t);
+  }
+  resumeIfInClip(){ if(!this.state.vo||this.state.muted||!this.state.playing) return; const idx=this.idxAt(this.clock); if(idx>=0){ const n=this.NARR[idx]; if(this.clock>=n.t && this.clock<n.t+n.dur){ this.playClip(idx, this.clock-n.t); } } }
+
+  fit(){ const s=this.R.stageArea.current, w=this.R.wrap.current; if(!s||!w) return; const reserve=this.state.cc?88:0; s.style.paddingBottom=reserve+'px'; w.style.transform='scale('+Math.min(s.clientWidth/1200, (s.clientHeight-reserve)/680)+')'; }
+
+  apply(t){
+    const e=x=>this.ease(x), S=this.starts, DUR=this.DUR;
+    const FADE=0.85;
+    for(let i=0;i<10;i++){
+      const a=S[i], b=(i<9?S[i+1]:DUR);
+      const pin=this.ease(this.seg(t,a,a+FADE));
+      const pout=this.ease(this.seg(t,b-FADE,b));
+      this.set('s'+(i+1),'opacity',Math.min(pin,1-pout).toFixed(3));
+      this.set('s'+(i+1),'transform','translateY('+(16*(1-pin)-16*pout).toFixed(2)+'px)');
+    }
+    let l, sl;
+    // S1
+    l=t-S[0]; sl=(a,b)=>this.seg(l,a,b);
+    this.rise('s1head',e(sl(0.3,1.2)),10);
+    this.rise('s1ui',e(sl(1.2,2.0)),12);
+    this.fade('s1upd',e(sl(2.2,2.8)));
+    this.fade('s1det',e(sl(3.0,3.8)));
+    this.fade('s1recon',e(sl(3.4,4.1)));
+    // S2
+    l=t-S[1]; sl=(a,b)=>this.seg(l,a,b);
+    this.fade('s2label',e(sl(0.2,0.8)));
+    this.rise('s2card',e(sl(0.6,1.4)),12);
+    this.set('s2strike','transform','scaleX('+e(sl(1.8,2.6))+')');
+    this.fade('s2new',e(sl(2.2,3.0)));
+    this.fade('s2meta',e(sl(3.2,3.8)));
+    this.fade('s2cap',e(sl(4.0,4.6)));
+    // S3
+    l=t-S[2]; sl=(a,b)=>this.seg(l,a,b);
+    this.fade('s3title',e(sl(0.2,0.8)));
+    { const s3in=e(sl(0.8,1.6)), s3dim=1-0.45*e(sl(2.4,3.6)); this.set('s3rows','opacity',(s3in*s3dim).toFixed(3)); this.set('s3rows','transform','translateY('+(10*(1-s3in)).toFixed(2)+'px)'); }
+    this.fade('s3msg1',e(sl(2.0,2.6)));
+    this.fade('s3msg2',e(sl(2.8,3.4)));
+    this.fade('s3msg3',e(sl(3.6,4.2)));
+    // S4
+    l=t-S[3]; sl=(a,b)=>this.seg(l,a,b);
+    this.fade('s4label',e(sl(0.2,0.8)));
+    this.rise('s4rows',e(sl(0.6,1.2)),10);
+    for(let i=0;i<4;i++){ const f=1.6+0.6*i; this.fade('s4al'+i,1-e(sl(f,f+0.4))); this.fade('s4st'+i,e(sl(f+0.2,f+0.7))); }
+    this.fade('s4cap',e(sl(4.4,5.0)));
+    // S5
+    l=t-S[4]; sl=(a,b)=>this.seg(l,a,b);
+    this.fade('s5label',e(sl(0.2,0.8)));
+    this.rise('s5card',e(sl(0.8,1.6)),12);
+    this.rise('s5note',e(sl(2.0,2.8)),10);
+    this.fade('s5cap',e(sl(3.2,3.8)));
+    // S6
+    l=t-S[5]; sl=(a,b)=>this.seg(l,a,b);
+    this.rise('s6quote',e(sl(0.4,1.4)),12);
+    this.fade('s6attr',e(sl(1.8,2.6)));
+    // S7
+    l=t-S[6]; sl=(a,b)=>this.seg(l,a,b);
+    this.fade('s7head',e(sl(0.2,0.9)));
+    this.rise('s7step0',e(sl(1.0,1.6)),8);
+    this.fade('s7a0',e(sl(1.7,2.0)));
+    this.rise('s7step1',e(sl(2.1,2.7)),8);
+    this.fade('s7a1',e(sl(2.8,3.1)));
+    this.rise('s7step2',e(sl(3.2,3.8)),8);
+    this.fade('s7a2',e(sl(3.9,4.2)));
+    this.rise('s7step3',e(sl(4.3,5.1)),8);
+    this.rise('s7foot',e(sl(5.3,6.1)),6);
+    // trace-back wave: connectors brighten bottom-up (rework -> decision)
+    this.set('s7a2','color',this.mixc(this.tri((l-5.3)/1.2)));
+    this.set('s7a1','color',this.mixc(this.tri((l-5.9)/1.2)));
+    this.set('s7a0','color',this.mixc(this.tri((l-6.5)/1.2)));
+    // S8
+    l=t-S[7]; sl=(a,b)=>this.seg(l,a,b);
+    this.fade('s8head',e(sl(0.2,0.9)));
+    this.rise('s8wo',e(sl(1.0,1.8)),10);
+    this.rise('s8wi',e(sl(2.2,3.0)),10);
+    // S9
+    l=t-S[8]; sl=(a,b)=>this.seg(l,a,b);
+    this.rise('s9q',e(sl(0.3,1.1)),10);
+    this.fade('s9cta',e(sl(1.4,2.2)));
+    // S10
+    l=t-S[9]; sl=(a,b)=>this.seg(l,a,b);
+    this.rise('s10mark',e(sl(0.3,1.1)),8);
+    this.fade('s10wedge',e(sl(0.9,1.6)));
+    this.fade('s10url',e(sl(1.5,2.1)));
+    this.fade('s10scar',e(sl(2.0,2.6)));
+
+    // captions
+    if(this.state.cc){
+      const ci=this.idxAt(t); let show=false, txt='';
+      if(ci>=0){ const n=this.NARR[ci]; if(t>=n.t && t<n.t+n.dur){ show=true; txt=n.s; } }
+      if(this.R.capText.current && this._capTxt!==txt){ this._capTxt=txt; if(txt) this.R.capText.current.textContent=txt; }
+      this.set('capBar','opacity', show?'1':'0');
+    } else { this.set('capBar','opacity','0'); }
+
+    this.set('ctrlFill','width',(Math.min(t/DUR,1)*100).toFixed(2)+'%');
+    if(this.R.ctrlTime.current) this.R.ctrlTime.current.textContent=this.fmt(t)+' / '+this.fmt(DUR);
+    const lbl=this.fmt(t);
+    if(lbl!==this._lbl && this.R.root.current){ this._lbl=lbl; this.R.root.current.setAttribute('data-screen-label', lbl+' / homepage'); }
+  }
+
+  componentDidMount(){
+    if(this.R.root.current) this.R.root.current.style.setProperty('--accent', this.props.accent || '#E6A23C');
+    this.clock=0; this.last=performance.now(); this._narrIdx=-1; this._cur=-1; this._dead=false;
+    this._audioUnlocked=false; this._needsAudioUnlock=false;
+    if(window.__kynletVO && window.__kynletVO!==this){ try{ window.__kynletVO._dead=true; cancelAnimationFrame(window.__kynletVO._raf); window.__kynletVO.stopAudioAll(); }catch(e){} }
+    window.__kynletVO=this;
+    this._fit=this.fit.bind(this); this.fit();
+    window.addEventListener('resize', this._fit);
+    const loop=(now)=>{
+      if(this._dead) return;
+      const dt=Math.min(0.05,(now-this.last)/1000); this.last=now;
+      if(this.state.playing){ this.clock += dt*(this.props.speed||1); if(this.clock>=this.DUR){ this.clock=0; this.last=now; this._narrIdx=-1; this._cur=-1; this.stopAudio(); } }
+      const idx=this.idxAt(this.clock);
+      if(idx!==this._narrIdx) this._narrIdx=idx;
+      this.syncNarration();
+      this.apply(this.clock); this._raf=requestAnimationFrame(loop);
+    };
+    this._raf=requestAnimationFrame(loop);
+    this.apply(0);
+  }
+  componentDidUpdate(){ if(this.R.root.current) this.R.root.current.style.setProperty('--accent', this.props.accent || '#E6A23C'); this.fit(); }
+  componentWillUnmount(){ this._dead=true; cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._fit); this.stopAudioAll(); }
+
+  renderVals(){
+    const o={}; for(const k in this.R) o[k+'Ref']=this.R[k];
+    o.playGlyph = this.state.playing ? '\u275A\u275A' : '\u25B6';
+    o.muteLabel = 'Mute ' + (this.state.muted ? '\u25CF' : '\u25CB');
+    o.muteAriaLabel = this.state.muted ? 'Unmute walkthrough audio' : 'Mute walkthrough audio';
+    o.voLabel = 'VO ' + (this.state.vo ? '\u25CF' : '\u25CB');
+    o.ccLabel = 'CC ' + (this.state.cc ? '\u25CF' : '\u25CB');
+    o.onToggle = () => {
+      this.unlockAudio();
+      if(this.clock>=this.DUR) this.clock=0;
+      this.last=performance.now();
+      const willPlay=!this.state.playing;
+      if(!willPlay){ this.stopAudio(); this.setState({playing:false}); }
+      else { this._cur=-1; this._narrIdx=this.idxAt(this.clock); this.setState({playing:true}, ()=>this.syncNarration()); }
+    };
+    o.onSeek = (ev) => { this.unlockAudio(); const tr=this.R.ctrlTrack.current; if(!tr) return; const r=tr.getBoundingClientRect(); let f=(ev.clientX-r.left)/r.width; f=Math.max(0,Math.min(1,f)); this.clock=f*this.DUR; this.last=performance.now(); this.stopAudio(); this._cur=-1; this._narrIdx=this.idxAt(this.clock); this._capTxt=null; this.syncNarration(); };
+    o.onMute = () => { this.unlockAudio(); const nm=!this.state.muted; this.setState({muted:nm}, ()=>{ if(nm) this.stopAudio(); else { this._cur=-1; this.syncNarration(); } }); };
+    o.onVo = () => { this.unlockAudio(); const nv=!this.state.vo; this.setState({vo:nv}, ()=>{ if(!nv) this.stopAudio(); else { this._cur=-1; this.syncNarration(); } }); };
+    o.onCc = () => this.setState(st=>({cc:!st.cc}));
+    o.onFull = () => { const el=this.R.root.current; if(!el) return; try{ if(document.fullscreenElement||document.webkitFullscreenElement){ (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document); } else { (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el); } }catch(e){} setTimeout(()=>this.fit(), 120); };
+    return o;
+  }
+}
+</script>
+</body>
+</html>
