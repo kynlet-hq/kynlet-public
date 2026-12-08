@@ -84,13 +84,19 @@ function upstashStore(url: string, token: string): AbuseStore {
 }
 
 /**
- * Production requires durable Upstash unless explicitly opted into memory
- * via CONTACT_ALLOW_MEMORY_ABUSE_STORE=true (never for real public traffic).
+ * Production / Vercel production always require durable Upstash.
+ * CONTACT_ALLOW_MEMORY_ABUSE_STORE is ignored in production (local/synthetic only).
  */
+export function isProductionTraffic(): boolean {
+  return (
+    process.env.NODE_ENV === "production" ||
+    process.env.VERCEL_ENV === "production"
+  );
+}
+
 export function requireDurableAbuseStoreInProduction(): boolean {
-  if (process.env.NODE_ENV !== "production") return false;
-  if (process.env.CONTACT_ALLOW_MEMORY_ABUSE_STORE === "true") return false;
-  return true;
+  // Explicit CONTACT_ALLOW_MEMORY_ABUSE_STORE cannot disable this for production.
+  return isProductionTraffic();
 }
 
 export function getAbuseStore(): AbuseStore {
@@ -99,6 +105,7 @@ export function getAbuseStore(): AbuseStore {
   if (url && token) {
     return upstashStore(url, token);
   }
+  // Memory store is for local/test/preview only; route fails closed in production.
   return memoryStore();
 }
 

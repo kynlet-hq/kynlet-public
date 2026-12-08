@@ -180,6 +180,27 @@ describe("POST /api/contact", () => {
     expect(res.status).toBe(503);
   });
 
+  it("ignores CONTACT_ALLOW_MEMORY_ABUSE_STORE in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://kynlet.com");
+    vi.stubEnv("CONTACT_FORM_DRY_RUN", "true");
+    vi.stubEnv("CONTACT_ALLOW_MEMORY_ABUSE_STORE", "true");
+    delete process.env.UPSTASH_REDIS_REST_URL;
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+    const res = await POST(
+      jsonRequest(
+        {
+          ...validValidation,
+          email: "bypass@example.com",
+          context: "memory bypass must fail closed",
+        },
+        { origin: "https://kynlet.com" },
+      ),
+    );
+    expect(res.status).toBe(503);
+  });
+
   it("maps provider rejection to 502", async () => {
     process.env.CONTACT_FORM_DRY_RUN = "false";
     process.env.RESEND_API_KEY = "re_test_key";
