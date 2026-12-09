@@ -20,12 +20,12 @@ export default defineConfig({
     {
       name: "evidence",
       testDir: "./tests/evidence",
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], channel: 'chrome' },
     },
     {
       name: "e2e",
       testDir: "./tests/e2e",
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], channel: 'chrome' },
     },
   ],
 });

@@ -3,6 +3,7 @@ import { FounderCta } from "@/components/cta/founder-cta";
 import { Section } from "@/components/layout/section";
 import { heroContent } from "@/content/kynlet/landing-page/hero";
 import { HeroPropagationVisual } from "@/features/kynlet-landing-page/hero/HeroPropagationVisual";
+import { HeroWalkthroughVideo } from "@/features/kynlet-landing-page/hero/HeroWalkthroughVideo";
 
 export function HeroSection(): ReactElement {
   return (
@@ -29,6 +30,8 @@ export function HeroSection(): ReactElement {
           <HeroPropagationVisual />
         </div>
       </div>
+      {/* Full combined width of both hero columns (incl. gap); same Container as grid. */}
+      <HeroWalkthroughVideo className="mt-10 w-full md:mt-12" />
     </Section>
   );
 }

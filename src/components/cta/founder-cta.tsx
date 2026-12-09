@@ -37,6 +37,19 @@ export function FounderCta(): ReactElement {
       >
         {ctaContent.talkToFounders.label}
       </a>
+      <a
+        href={ctaContent.downloadOverview.href}
+        download={ctaContent.downloadOverview.download}
+        className={secondaryButtonClass}
+        onClick={() =>
+          trackEvent("kynlet_landing_hero_cta_click", {
+            href: ctaContent.downloadOverview.href,
+            cta: "download_overview",
+          })
+        }
+      >
+        {ctaContent.downloadOverview.label}
+      </a>
     </div>
   );
 }
