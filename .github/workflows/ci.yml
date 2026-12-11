@@ -1,5 +1,5 @@
-# Ordinary CI — public narrative repository readiness (PRO-619 / F12e)
-# No secrets. No deploy. No protected ruleset mutation.
+# Ordinary CI — kynlet-public (PRO-619 / F12e)
+# No deploy authority. No secrets mutation. No protected rulesets (F12f deferred).
 name: ci
 
 on:
@@ -23,19 +23,43 @@ jobs:
       - name: Checkout
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
-      - name: Required files and docs tree
+      - name: Required files
         shell: bash
         run: |
           set -euo pipefail
           test -f README.md
           test -f LICENSE
+          test -f package.json
+          test -d src
           test -d docs
-          test -f docs/PUBLIC_NARRATIVE.md
-          test -d assets
-          # Fail if accidental secrets patterns appear in tracked text
           if git grep -I -E '(AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY)' -- . \
             ':(exclude).github/workflows/ci.yml'; then
             echo "secret-like pattern found" >&2
             exit 1
           fi
           echo "public-structure OK"
+
+  unit:
+    name: lint-typecheck-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.12.0"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
